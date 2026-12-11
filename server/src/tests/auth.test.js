@@ -133,4 +133,63 @@ describe('Authentication API (Phase 2)', () => {
     expect(allowedRes.statusCode).toBe(200);
     expect(allowedRes.body.data.users.length).toBe(2);
   });
+
+  it('allows Admin to update user role and active status while preventing self-deactivation and invalid inputs', async () => {
+    const devReg = await request(app).post('/api/auth/register').send({
+      name: 'Target Dev',
+      email: 'target@deployguard.dev',
+      password: 'Password123!',
+    });
+    const targetId = devReg.body.data.user._id;
+
+    const adminUser = await User.create({
+      name: 'Platform Admin',
+      email: 'superadmin@deployguard.dev',
+      password: 'Password123!',
+      role: 'Admin',
+    });
+
+    const adminLogin = await request(app).post('/api/auth/login').send({
+      email: 'superadmin@deployguard.dev',
+      password: 'Password123!',
+    });
+    const adminToken = adminLogin.body.data.token;
+
+    // Developer cannot update users
+    const devPatch = await request(app)
+      .patch(`/api/auth/users/${targetId}`)
+      .set('Authorization', `Bearer ${devReg.body.data.token}`)
+      .send({ role: 'Admin' });
+    expect(devPatch.statusCode).toBe(403);
+
+    // Invalid MongoID is rejected with 400
+    const badIdRes = await request(app)
+      .patch('/api/auth/users/not-a-valid-id')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ role: 'Admin' });
+    expect(badIdRes.statusCode).toBe(400);
+
+    // Admin updates target role and deactivates account
+    const patchRes = await request(app)
+      .patch(`/api/auth/users/${targetId}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ role: 'Admin', isActive: false });
+    expect(patchRes.statusCode).toBe(200);
+    expect(patchRes.body.data.user.role).toBe('Admin');
+    expect(patchRes.body.data.user.isActive).toBe(false);
+
+    // Deactivated user cannot log in
+    const deactivatedLogin = await request(app).post('/api/auth/login').send({
+      email: 'target@deployguard.dev',
+      password: 'Password123!',
+    });
+    expect(deactivatedLogin.statusCode).toBe(403);
+
+    // Admin cannot deactivate their own account
+    const selfDeactivate = await request(app)
+      .patch(`/api/auth/users/${adminUser._id}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ isActive: false });
+    expect(selfDeactivate.statusCode).toBe(400);
+  });
 });

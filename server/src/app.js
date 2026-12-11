@@ -18,10 +18,20 @@ import rollbackRoutes from './routes/rollbackRoutes.js';
 
 const app = express();
 
+const allowedOrigins = env.clientUrl
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+    },
     credentials: true,
   })
 );
@@ -33,6 +43,21 @@ if (env.nodeEnv !== 'test') {
 }
 
 app.use('/api', apiRateLimiter);
+
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'DeployGuard API is running successfully',
+    environment: env.nodeEnv,
+  });
+});
+
+app.get('/health', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'DeployGuard server is healthy',
+  });
+});
 
 app.get('/api/ping', (_req, res) => {
   res.status(200).json({

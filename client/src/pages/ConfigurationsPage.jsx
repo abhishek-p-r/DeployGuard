@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { KeyRound, Pencil, Plus, ShieldAlert, Sliders, Trash2, X } from 'lucide-react';
+import { KeyRound, Pencil, Plus, Search, ShieldAlert, Sliders, Trash2, X } from 'lucide-react';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
@@ -32,7 +32,8 @@ export default function ConfigurationsPage() {
 
   const [configs, setConfigs] = useState([]);
   const [projects, setProjects] = useState([]);
-  const [projectFilter, setProjectFilter] = useState('');
+  const [meta, setMeta] = useState(null);
+  const [filters, setFilters] = useState({ search: '', projectId: '', environment: '', page: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -47,17 +48,24 @@ export default function ConfigurationsPage() {
     setError('');
     try {
       const [cfgRes, projRes] = await Promise.all([
-        configurationService.list({ projectId: projectFilter, limit: 30 }),
+        configurationService.list({
+          search: filters.search.trim() || undefined,
+          projectId: filters.projectId || undefined,
+          environment: filters.environment || undefined,
+          page: filters.page,
+          limit: 10,
+        }),
         projectService.list({ limit: 50 }),
       ]);
       setConfigs(cfgRes.data.configurations);
+      setMeta(cfgRes.meta || null);
       setProjects(projRes.data.projects);
     } catch (err) {
       setError(extractErrorMessage(err, 'Failed to load deployment configurations.'));
     } finally {
       setLoading(false);
     }
-  }, [projectFilter]);
+  }, [filters]);
 
   useEffect(() => {
     loadData();
@@ -166,24 +174,50 @@ export default function ConfigurationsPage() {
         </button>
       </div>
 
-      <div className="dg-card flex flex-wrap items-center justify-between gap-3 p-4">
+      <div className="dg-card space-y-3 p-4">
         <div className="flex items-center gap-2 text-xs text-amber-300">
           <KeyRound className="h-4 w-4 shrink-0" />
           <span>Security Policy: Store environment variable NAMES only — never secret values.</span>
         </div>
-        <select
-          value={projectFilter}
-          onChange={(e) => setProjectFilter(e.target.value)}
-          className="dg-input w-full py-2 sm:w-64"
-          aria-label="Filter configurations by project"
-        >
-          <option value="">All Projects</option>
-          {projects.map((p) => (
-            <option key={p._id} value={p._id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+          <div className="relative sm:col-span-2">
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-500" />
+            <input
+              type="text"
+              placeholder="Search configuration name or version..."
+              value={filters.search}
+              onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value, page: 1 }))}
+              className="dg-input py-2 pl-10"
+              aria-label="Search configurations"
+            />
+          </div>
+          <select
+            value={filters.projectId}
+            onChange={(e) => setFilters((f) => ({ ...f, projectId: e.target.value, page: 1 }))}
+            className="dg-input py-2"
+            aria-label="Filter configurations by project"
+          >
+            <option value="">All Projects</option>
+            {projects.map((p) => (
+              <option key={p._id} value={p._id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={filters.environment}
+            onChange={(e) => setFilters((f) => ({ ...f, environment: e.target.value, page: 1 }))}
+            className="dg-input py-2"
+            aria-label="Filter configurations by environment"
+          >
+            <option value="">All Environments</option>
+            {ENVIRONMENTS.map((env) => (
+              <option key={env} value={env}>
+                {env}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {loading ? (
@@ -209,6 +243,7 @@ export default function ConfigurationsPage() {
           }
         />
       ) : (
+      <>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {configs.map((cfg) => (
             <div key={cfg._id} className="dg-card p-5">
@@ -289,6 +324,31 @@ export default function ConfigurationsPage() {
             </div>
           ))}
         </div>
+
+        {meta && meta.totalPages > 1 && (
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              disabled={!meta.hasPrevPage}
+              onClick={() => setFilters((f) => ({ ...f, page: f.page - 1 }))}
+              className="dg-btn-secondary px-3 py-1.5 text-xs"
+            >
+              Previous
+            </button>
+            <span className="text-xs text-slate-400">
+              Page {meta.page} of {meta.totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={!meta.hasNextPage}
+              onClick={() => setFilters((f) => ({ ...f, page: f.page + 1 }))}
+              className="dg-btn-secondary px-3 py-1.5 text-xs"
+            >
+              Next
+            </button>
+          </div>
+        )}
+      </>
       )}
 
       {modalOpen && (

@@ -15,8 +15,10 @@ import {
   ShieldCheck,
   Sliders,
   User,
+  Users,
   X,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 const NAV_GROUPS = [
   {
@@ -62,6 +64,19 @@ export default function Sidebar({
   mobileOpen,
   onCloseMobile,
 }) {
+  const { user } = useAuth();
+
+  const navGroups =
+    user?.role === 'Admin'
+      ? [
+          ...NAV_GROUPS,
+          {
+            label: 'Administration',
+            items: [{ to: '/admin', label: 'Admin Management', icon: Users }],
+          },
+        ]
+      : NAV_GROUPS;
+
   const renderNav = (isMobile = false) => (
     <div className="flex h-full flex-col bg-navy-900">
       <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-4">
@@ -109,7 +124,7 @@ export default function Sidebar({
       </div>
 
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Primary Navigation">
-        {NAV_GROUPS.map((group) => (
+        {navGroups.map((group) => (
           <div key={group.label}>
             {(!collapsed || isMobile) && (
               <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">

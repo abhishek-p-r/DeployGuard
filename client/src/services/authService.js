@@ -29,4 +29,8 @@ export const authService = {
     const { data } = await api.get('/auth/users', { params });
     return data;
   },
+  async updateUserByAdmin(id, payload) {
+    const { data } = await api.patch(`/auth/users/${id}`, payload);
+    return data.data.user;
+  },
 };

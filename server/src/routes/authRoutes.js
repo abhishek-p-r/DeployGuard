@@ -17,6 +17,7 @@ import {
   loginValidator,
   registerValidator,
   updateProfileValidator,
+  updateUserByAdminValidator,
 } from '../validators/authValidators.js';
 
 const router = Router();
@@ -30,6 +31,13 @@ router.put('/password', protect, changePasswordValidator, validateRequest, chang
 
 // Admin user management endpoints
 router.get('/users', protect, authorize('Admin'), listUsers);
-router.patch('/users/:id', protect, authorize('Admin'), updateUserByAdmin);
+router.patch(
+  '/users/:id',
+  protect,
+  authorize('Admin'),
+  updateUserByAdminValidator,
+  validateRequest,
+  updateUserByAdmin
+);
 
 export default router;

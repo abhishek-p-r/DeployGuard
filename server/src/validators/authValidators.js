@@ -1,4 +1,4 @@
-import { body } from 'express-validator';
+import { body, param } from 'express-validator';
 
 export const registerValidator = [
   body('name')
@@ -69,4 +69,16 @@ export const changePasswordValidator = [
     .withMessage('New password is required')
     .isLength({ min: 8, max: 128 })
     .withMessage('New password must be at least 8 characters'),
+];
+
+export const updateUserByAdminValidator = [
+  param('id').isMongoId().withMessage('Invalid user ID format'),
+  body('role')
+    .optional()
+    .isIn(['Admin', 'Developer'])
+    .withMessage('Role must be Admin or Developer'),
+  body('isActive')
+    .optional()
+    .isBoolean()
+    .withMessage('isActive must be a boolean'),
 ];

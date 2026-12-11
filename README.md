@@ -24,7 +24,7 @@ DeployGuard addresses these gaps by providing:
 
 ## 3. Key Features
 
-- **JWT & RBAC Authentication:** Registration, login, logout, profile & settings updates, bcrypt password hashing, rate-limited auth endpoints, and `Admin` vs. `Developer` role/ownership isolation.
+- **JWT & RBAC Authentication:** Registration, login, logout, profile & settings updates, bcrypt password hashing, rate-limited auth endpoints, `Admin` vs. `Developer` role/ownership isolation, and a dedicated **Admin Management** console (`/admin`) for role and account-status control.
 - **Operations Dashboard:** Database-driven summary cards, 4 Recharts visualizations (success vs. failure, activity over time, risk distribution, project-wise stats), recent activity feeds, and interactive filters (date range, project, status, risk level).
 - **Project & Configuration Management:** Full CRUD for projects, per-environment settings (`Development`, `Testing`, `Staging`, `Production`), and deployment configurations that enforce **variable names only** (explicitly rejecting `KEY=value` secret pairs).
 - **Smart Deployment Risk Analyzer:** Rule-based scoring engine evaluating 8 deterministic checks with severity badges, point breakdowns, "why it matters" explanations, recommended actions, and policy gate status.
@@ -76,17 +76,18 @@ DeployGuard/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── layout/          # Header.jsx, Sidebar.jsx
-│   │   │   ├── routing/         # ProtectedRoute.jsx
+│   │   │   ├── routing/         # ProtectedRoute.jsx, AdminRoute.jsx
 │   │   │   └── ui/              # ConfirmDialog, DataTable, EmptyState, ErrorState, LoadingState, StatusBadge, SummaryCard
 │   │   ├── context/             # AuthContext.jsx, ToastContext.jsx
 │   │   ├── layouts/             # DashboardLayout.jsx, PublicLayout.jsx
-│   │   ├── pages/               # Landing, Login, Register, Dashboard, Projects, Configs, Risk, Simulator, History, Rollbacks, Health, Incidents, Notifications, Profile, Settings
+│   │   ├── pages/               # Landing, Login, Register, Dashboard, Projects, Configs, Risk, Simulator, History, Rollbacks, Health, Incidents, Notifications, Profile, Settings, Admin
 │   │   ├── services/            # Axios client & modular API services
 │   │   ├── tests/               # React Testing Library + Vitest suites
 │   │   ├── utils/               # Formatters
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── .env.example
+│   ├── vercel.json              # SPA route rewrites for Vercel
 │   └── package.json
 ├── server/
 │   ├── scripts/
@@ -105,9 +106,14 @@ DeployGuard/
 │   │   └── server.js
 │   ├── .env.example
 │   └── package.json
+├── docs/
+│   └── API_DOCUMENTATION.md     # Detailed REST API contract reference
 ├── .env.example
 ├── .gitignore
-└── README.md
+├── CODE0_USAGE.md               # Code0 status & Antigravity AI assistance log
+├── FINAL_SUBMISSION_CHECKLIST.md
+├── README.md
+└── TESTING_REPORT.md            # Executed Vitest, Supertest & RTL test report
 ```
 
 ---
@@ -128,6 +134,8 @@ DeployGuard/
 ---
 
 ## 8. API Documentation
+
+See the full, separate REST API specification in [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md).
 
 All protected endpoints require `Authorization: Bearer <JWT>`.
 
@@ -257,9 +265,21 @@ npm run build
 
 ## 13. Screenshots
 
-To capture screenshots of the live UI after starting both servers and running `npm run seed`:
-1. Open `http://localhost:5173` and sign in as `alex@deployguard.dev`.
-2. Capture views of `/dashboard`, `/risk-analyzer`, `/simulator`, `/rollbacks`, `/health`, and `/incidents` and save them under `docs/screenshots/`.
+Live screenshots captured from the seeded local application are stored in [`docs/screenshots/`](docs/screenshots/):
+
+- `01-landing.png` — Public Landing Page
+- `02-login.png` — JWT Sign-In Page
+- `03-dashboard.png` & `03b-dashboard-charts.png` — Operations Dashboard KPIs & Recharts Visualizations
+- `04-projects.png` — Project Management
+- `05-configurations.png` — Deployment Configurations & Secret Hygiene
+- `06-risk-analyzer.png` — Deterministic 8-Rule Risk Analyzer
+- `07-simulator.png` — 6-Stage Pipeline Simulator & Live Logs
+- `08-deployment-history.png` — Paginated Deployment History
+- `09-rollbacks.png` — Atomic Rollback Manager
+- `10-health.png` — Simulated System Health Monitoring
+- `11-incidents.png` — Incident Management
+- `12-admin.png` — Admin User Management Console
+- `13-mobile-dashboard.png` — Responsive Mobile Layout (`390×844`)
 
 ---
 
@@ -271,7 +291,31 @@ To capture screenshots of the live UI after starting both servers and running `n
 
 ---
 
-## 15. Future Improvements
+## 15. Deployment Information (Production Preparation)
+
+### Database (MongoDB Atlas)
+1. Provision a free MongoDB Atlas cluster and create a database user with least-privilege access.
+2. Copy the SRV connection string into your backend `MONGODB_URI` environment variable.
+
+### Backend (Render / Railway / Node.js Host)
+1. Set root directory to `server`, build command to `npm install`, and start command to `npm start`.
+2. Configure environment variables:
+   - `NODE_ENV=production`
+   - `PORT=5000` (or platform-injected port)
+   - `MONGODB_URI=<atlas-connection-string>`
+   - `JWT_SECRET=<strong-random-64-char-secret>`
+   - `JWT_EXPIRES_IN=7d`
+   - `CLIENT_URL=https://<your-vercel-app>.vercel.app` (supports comma-separated origins)
+
+### Frontend (Vercel)
+1. Set root directory to `client`, framework preset to `Vite`, build command to `npm run build`, output directory to `dist`.
+2. Configure environment variable:
+   - `VITE_API_URL=https://<your-backend-host>/api`
+3. [`client/vercel.json`](client/vercel.json) provides SPA rewrites so deep links (e.g., `/dashboard`, `/admin`) resolve cleanly.
+
+---
+
+## 16. Future Improvements
 
 - Real-time WebSocket / Server-Sent Events (SSE) streaming for live pipeline stage transitions.
 - GitHub Actions / GitLab CI webhook ingestion for real pipeline telemetry alongside simulations.
@@ -280,30 +324,9 @@ To capture screenshots of the live UI after starting both servers and running `n
 
 ---
 
-## 16. AI-Assisted Development Experience
+## 17. Related Project Documents
 
-*(Note: This codebase was built with Antigravity AI assistance rather than the Code0 VS Code extension; below are 4 actual engineering activities performed and verified during this session.)*
-
-1. **Secret-Hygiene Enforcement on Deployment Configurations**
-   - **Task:** Ensure developers declare required environment variables without ever storing plain-text secret values.
-   - **AI Assistance:** Designed regex + assignment-operator (`=`) validation in both the Mongoose schema (`DeploymentConfiguration.js`) and `express-validator` (`configValidators.js`), plus UI hints.
-   - **Independent Review:** Verified that rejecting `KEY=value` inputs works at both validator and schema layers.
-   - **Testing & Result:** Confirmed in `projectsAndConfigs.test.js` that `JWT_SECRET=supersecret123` returns HTTP `400` while uppercase variable names (`PORT`, `MONGODB_URI`, `JWT_SECRET`) persist cleanly.
-
-2. **Deterministic 8-Rule Risk Scoring Engine**
-   - **Task:** Build an explainable risk analyzer scoring 0–100 with zero random values.
-   - **AI Assistance:** Implemented `riskScoringService.js` with pure rule definitions, severity weights, "why it matters" descriptions, and policy gate evaluations.
-   - **Independent Review:** Audited point summation, `Math.min(100, ...)` clamping, and category thresholds (`0–24`, `25–49`, `50–74`, `75–100`).
-   - **Testing & Result:** Verified via unit and API tests in `riskScoring.test.js` (verified config = `0 / Low Risk`, missing Production tests + invalid SemVer = `100 / Critical Risk` + `critical_risk` notification).
-
-3. **Parallel Test Isolation & Node v25 jsdom Shim**
-   - **Task:** Fix `401` race conditions in backend integration tests and `localStorage.clear` failures in frontend tests on Node v25.
-   - **AI Assistance:** Identified cross-file `User.deleteMany({})` collisions in parallel Vitest runs (`server/vitest.config.js` -> `fileParallelism: false`) and Node v25's stubbed `localStorage` global (`client/src/tests/setup.js` in-memory `Storage` polyfill).
-   - **Independent Review:** Verified each test file cleans its own collections cleanly without masking real auth failures.
-   - **Testing & Result:** All backend and frontend Vitest suites passed reliably after the fix.
-
-4. **Atomic Rollback Safety Validation**
-   - **Task:** Prevent rolling back to failed releases while preserving deployment history on both Atlas replica sets and local standalone MongoDB.
-   - **AI Assistance:** Built `rollbackService.js` to validate `targetDeployment.status === 'Successful'`, match project/environment, and wrap writes in a MongoDB transaction with a targeted standalone-mode fallback.
-   - **Independent Review:** Verified failed deployments cannot be targeted (`400`) and historical deployment documents remain untouched.
-   - **Testing & Result:** Confirmed in `rollbacksAndHealth.test.js` that invalid rollbacks are rejected and valid rollbacks update `Project.configuredEnvironments` while preserving all deployment records.
+- **Testing Report:** [`TESTING_REPORT.md`](TESTING_REPORT.md)
+- **Code0 & AI Assistance Log:** [`CODE0_USAGE.md`](CODE0_USAGE.md)
+- **Final Submission Checklist:** [`FINAL_SUBMISSION_CHECKLIST.md`](FINAL_SUBMISSION_CHECKLIST.md)
+- **REST API Reference:** [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md)

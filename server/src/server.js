@@ -7,8 +7,10 @@ async function startServer() {
     await connectDB();
     console.log('Connected to MongoDB successfully');
 
-    app.listen(env.port, () => {
-      console.log(`DeployGuard server listening on port ${env.port} (${env.nodeEnv})`);
+    app.listen(env.port, '0.0.0.0', () => {
+      console.log(
+        `DeployGuard server listening on http://0.0.0.0:${env.port} (${env.nodeEnv})`
+      );
     });
   } catch (error) {
     console.error('Failed to start DeployGuard server:', error.message);

@@ -13,6 +13,8 @@ export default function NotificationsPage() {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [meta, setMeta] = useState(null);
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -22,16 +24,18 @@ export default function NotificationsPage() {
     try {
       const res = await notificationService.list({
         unreadOnly: unreadOnly ? 'true' : undefined,
-        limit: 30,
+        page,
+        limit: 15,
       });
       setNotifications(res.data.notifications);
       setUnreadCount(res.data.unreadCount);
+      setMeta(res.meta || null);
     } catch (err) {
       setError(extractErrorMessage(err, 'Failed to load notifications.'));
     } finally {
       setLoading(false);
     }
-  }, [unreadOnly]);
+  }, [unreadOnly, page]);
 
   useEffect(() => {
     loadNotifications();
@@ -70,7 +74,10 @@ export default function NotificationsPage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setUnreadOnly((prev) => !prev)}
+            onClick={() => {
+              setUnreadOnly((prev) => !prev);
+              setPage(1);
+            }}
             className="dg-btn-secondary text-xs"
           >
             {unreadOnly ? 'Show All' : 'Unread Only'}
@@ -127,6 +134,30 @@ export default function NotificationsPage() {
               )}
             </div>
           ))}
+
+          {meta && meta.totalPages > 1 && (
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                disabled={!meta.hasPrevPage}
+                onClick={() => setPage((p) => p - 1)}
+                className="dg-btn-secondary px-3 py-1.5 text-xs"
+              >
+                Previous
+              </button>
+              <span className="text-xs text-slate-400">
+                Page {meta.page} of {meta.totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={!meta.hasNextPage}
+                onClick={() => setPage((p) => p + 1)}
+                className="dg-btn-secondary px-3 py-1.5 text-xs"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
