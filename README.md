@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="client/public/deployguard-logo.jpg" alt="DeployGuard Logo" width="320" />
+</p>
+
 # DeployGuard — Smart Deployment Risk Analyzer & Rollback Management Platform
 
 > **Educational Simulation Notice:** DeployGuard is an educational deployment risk analysis and pipeline simulation platform. It **does not** provision live cloud infrastructure, execute user-supplied shell commands, or monitor physical servers. All pipeline executions, health telemetry, and rollback operations are clearly labelled as **simulated**.
