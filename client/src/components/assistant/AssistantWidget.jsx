@@ -15,6 +15,27 @@ const INITIAL_MESSAGE = {
   text: 'Hi! I am the DeployGuard Guide. Ask me how the Risk Analyzer, 6-Stage Pipeline Simulator, Secret Hygiene checks, or Safe Rollbacks work.',
 };
 
+function renderFormattedText(text) {
+  const parts = String(text || '').split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code key={idx} className="rounded bg-slate-800 px-1 py-0.5 font-mono text-[11px] text-blue-300">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
+
 export default function AssistantWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -188,7 +209,7 @@ export default function AssistantWidget() {
                       : 'border border-slate-800 bg-navy-850 text-slate-200'
                   }`}
                 >
-                  {msg.text}
+                  {renderFormattedText(msg.text)}
                 </div>
               </div>
             ))}

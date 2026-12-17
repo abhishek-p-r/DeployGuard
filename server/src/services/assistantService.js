@@ -35,17 +35,31 @@ export function getAssistantStatus() {
 }
 
 function buildLocalGuideReply(message) {
-  const q = message.toLowerCase();
+  const q = message.trim().toLowerCase();
+
+  if (/^(hi|hello|hey|hii+|yo|good\s+(morning|afternoon|evening))\b/.test(q)) {
+    return [
+      'Hello! Welcome to **DeployGuard** — your Smart Deployment Risk Analyzer & Rollback Management Platform.',
+      '',
+      'Ask me anything about:',
+      '- **Risk Analyzer:** Deterministic 0–100 scoring across 8 release-readiness rules',
+      '- **Pipeline Simulator:** 6-stage simulated CI/CD pipeline with stage logs',
+      '- **Safe Rollbacks:** Atomic rollbacks restricted to prior Successful releases',
+      '- **Secret Hygiene & RBAC:** Enforcing uppercase-only env variable names and Admin/Developer access',
+      '',
+      'Guide Mode active — set `GEMINI_API_KEY` in the server environment to enable live Gemini AI.',
+    ].join('\n');
+  }
 
   if (q.includes('risk') || q.includes('score') || q.includes('policy')) {
     return [
       '**How the Deterministic Risk Analyzer Works:**',
-      '- Evaluates **8 rule-based checks** with **zero randomness** to produce a `0–100` score:',
-      '  - `0–24`: Low Risk | `25–49`: Moderate | `50–74`: High | `75–100`: Critical.',
+      '- Evaluates **8 rule-based checks** with **zero randomness** to produce a 0–100 score:',
+      '  - 0–24: Low Risk | 25–49: Moderate | 50–74: High | 75–100: Critical.',
       '- Checks include Production test command presence, SemVer formatting, health-check endpoint configuration, required env var declarations, and verification status.',
-      '- Compares the score against your `policyMaxScore` setting and automatically creates a `critical_risk` notification if `score >= 75`.',
+      '- Compares the score against your `policyMaxScore` setting and automatically creates a `critical_risk` notification if score >= 75.',
       '',
-      '_Running in Built-in Guide mode. Add `GEMINI_API_KEY` in `server/.env` to enable live Gemini AI answers._',
+      'Guide Mode active — set `GEMINI_API_KEY` in the server environment to enable live Gemini AI.',
     ].join('\n');
   }
 
@@ -59,41 +73,41 @@ function buildLocalGuideReply(message) {
       '5. Deployment simulation',
       '6. Health-check simulation',
       '',
-      'You can run deterministic scenarios (`success`, `config_failure`, `test_failure`, `health_failure`) or cancel a queued run. If a stage fails, remaining stages are marked `Skipped` and DeployGuard automatically opens a `Critical` incident and notification.',
+      'You can run deterministic scenarios (`success`, `config_failure`, `test_failure`, `health_failure`) or cancel a queued run. If a stage fails, remaining stages are marked Skipped and DeployGuard automatically opens a Critical incident and notification.',
       '',
-      '_Running in Built-in Guide mode. Add `GEMINI_API_KEY` in `server/.env` to enable live Gemini AI answers._',
+      'Guide Mode active — set `GEMINI_API_KEY` in the server environment to enable live Gemini AI.',
     ].join('\n');
   }
 
   if (q.includes('rollback') || q.includes('revert')) {
     return [
       '**How Safe Rollbacks Work:**',
-      '- Rollbacks in `/rollbacks` are restricted strictly to **previously `Successful` deployments** in the **same project and environment** (attempting to roll back to a `Failed` release returns HTTP `400`).',
-      '- Each rollback records a `Rollback` audit document, updates the active environment version on the `Project`, and **preserves all historical deployment records**.',
+      '- Rollbacks in `/rollbacks` are restricted strictly to **previously Successful deployments** in the **same project and environment** (attempting to roll back to a Failed release returns HTTP 400).',
+      '- Each rollback records a Rollback audit document, updates the active environment version on the Project, and **preserves all historical deployment records**.',
       '',
-      '_Running in Built-in Guide mode. Add `GEMINI_API_KEY` in `server/.env` to enable live Gemini AI answers._',
+      'Guide Mode active — set `GEMINI_API_KEY` in the server environment to enable live Gemini AI.',
     ].join('\n');
   }
 
   if (q.includes('secret') || q.includes('env') || q.includes('config') || q.includes('security')) {
     return [
       '**How Configuration & Secret Hygiene Work:**',
-      '- In `/configurations`, `requiredEnvVars` accepts **uppercase variable names only** (e.g., `PORT`, `MONGODB_URI`, `JWT_SECRET`).',
-      '- Submitting `KEY=value` secret pairs is explicitly blocked with HTTP `400` at both validator and Mongoose schema layers.',
-      '- Auth uses bcrypt password hashing, JWT Bearer tokens, `helmet`, `cors` origin allowlisting, `express-rate-limit`, and `Admin` vs. `Developer` RBAC.',
+      '- In `/configurations`, `requiredEnvVars` accepts **uppercase variable names only** (e.g., PORT, MONGODB_URI, JWT_SECRET).',
+      '- Submitting `KEY=value` secret pairs is explicitly blocked with HTTP 400 at both validator and Mongoose schema layers.',
+      '- Auth uses bcrypt password hashing, JWT Bearer tokens, Helmet, CORS origin allowlisting, rate limiting, and Admin vs. Developer RBAC.',
       '',
-      '_Running in Built-in Guide mode. Add `GEMINI_API_KEY` in `server/.env` to enable live Gemini AI answers._',
+      'Guide Mode active — set `GEMINI_API_KEY` in the server environment to enable live Gemini AI.',
     ].join('\n');
   }
 
   return [
     '**How DeployGuard Works (End-to-End):**',
     '1. **Projects & Configs (`/projects`, `/configurations`):** Register a service, configure environments, and declare uppercase-only `requiredEnvVars` (secret pairs are blocked).',
-    '2. **Risk Analyzer (`/risk-analyzer`):** Scores release readiness (`0–100`) using 8 deterministic rules and checks policy gates.',
+    '2. **Risk Analyzer (`/risk-analyzer`):** Scores release readiness (0–100) using 8 deterministic rules and checks policy gates.',
     '3. **Pipeline Simulator (`/simulator`):** Executes a simulated 6-stage release pipeline with persisted stage logs.',
-    '4. **Monitor & Recover (`/health`, `/incidents`, `/rollbacks`):** Tracks simulated telemetry, auto-opens incidents on failures, and rolls back safely to prior `Successful` releases.',
+    '4. **Monitor & Recover (`/health`, `/incidents`, `/rollbacks`):** Tracks simulated telemetry, auto-opens incidents on failures, and rolls back safely to prior Successful releases.',
     '',
-    '_Running in Built-in Guide mode. Add `GEMINI_API_KEY` in `server/.env` and restart the server to connect live Gemini AI._',
+    'Guide Mode active — set `GEMINI_API_KEY` in the server environment to enable live Gemini AI.',
   ].join('\n');
 }
 
