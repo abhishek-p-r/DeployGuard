@@ -38,6 +38,7 @@ DeployGuard addresses these gaps by providing:
 - **System Health Monitoring (Simulated):** Simulated CPU, memory, uptime, response latency, and per-service health charts stored in MongoDB with interactive normal/load-spike simulation triggers.
 - **Incident Management:** Automatic incident creation on simulated deployment failure plus manual reporting, status transitions (`Open` -> `Investigating` -> `Resolved` -> `Closed`), and resolution notes.
 - **In-App Notifications:** Persistent read/unread alerts for deployments, critical risks, rollbacks, and incidents.
+- **DeployGuard AI Guide Bot (Gemini-Ready):** Interactive floating assistant (`AssistantWidget`) available across public and dashboard pages explaining how DeployGuard works — connects to Google Gemini (`GEMINI_API_KEY` in `server/.env`) with an automatic grounded Built-in Guide fallback when no key is set.
 
 ---
 
@@ -171,6 +172,8 @@ All protected endpoints require `Authorization: Bearer <JWT>`.
   - `GET /api/incidents`, `POST /api/incidents`, `PUT /api/incidents/:id`
 - **Notifications (`/api/notifications`)**
   - `GET /api/notifications`, `PATCH /api/notifications/:id/read`, `PATCH /api/notifications/read-all`
+- **AI Guide Assistant (`/api/assistant`)**
+  - `GET /api/assistant/status`, `POST /api/assistant/chat` (uses `GEMINI_API_KEY` when set, otherwise built-in guide fallback)
 
 ---
 
@@ -200,6 +203,9 @@ JWT_SECRET=replace_with_a_long_random_secret_at_least_32_chars
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 NODE_ENV=development
+# Optional: Google Gemini API key for the DeployGuard AI Guide bot
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
 `client/.env`:
@@ -315,6 +321,7 @@ Additional captured views in [`docs/screenshots/`](docs/screenshots/):
    - `JWT_SECRET=<strong-random-64-char-secret>`
    - `JWT_EXPIRES_IN=7d`
    - `CLIENT_URL=https://<your-vercel-app>.vercel.app` (supports comma-separated origins)
+   - `GEMINI_API_KEY=<optional-google-gemini-api-key>` & `GEMINI_MODEL=gemini-2.5-flash` (enables live Gemini AI in the "Ask DeployGuard AI" bot)
 
 ### Frontend (Vercel)
 1. Set root directory to `client`, framework preset to `Vite`, build command to `npm run build`, output directory to `dist`.

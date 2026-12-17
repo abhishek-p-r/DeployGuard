@@ -236,8 +236,8 @@ All screenshots below were captured directly from the running local application 
 
 All automated test suites and the production build were executed after the final code edit (full case-by-case table in [`TESTING_REPORT.md`](TESTING_REPORT.md)):
 
-- **Backend (`server/` — `npm test`):** **8 test files passed, 22 tests passed, 0 failed** (exit `0`). Covers registration, bcrypt hashing, role escalation rejection, duplicate email `409`, JWT guard, Admin RBAC & user updates (`403`/`400`/`200`), dashboard aggregations, project CRUD & ownership isolation, secret-hygiene rejection (`400`), deterministic risk scoring, 6-stage pipeline success/failure/cancellation, auto-incident resolution, rollback validation & history preservation, simulated health metrics, notifications, and DB connection failure propagation.
-- **Frontend (`client/` — `npm test`):** **6 test files passed, 10 tests passed, 0 failed** (exit `0`, mocked service layer). Covers login validation/error display, registration form, dashboard stats/empty/error states, project modal creation, risk analyzer scoring display, deployment history table/error states, and Admin role update confirmation dialog.
+- **Backend (`server/` — `npm test`):** **9 test files passed, 26 tests passed, 0 failed** (exit `0`). Covers registration, bcrypt hashing, role escalation rejection, duplicate email `409`, JWT guard, Admin RBAC & user updates (`403`/`400`/`200`), dashboard aggregations, project CRUD & ownership isolation, secret-hygiene rejection (`400`), deterministic risk scoring, 6-stage pipeline success/failure/cancellation, auto-incident resolution, rollback validation & history preservation, simulated health metrics, notifications, DB connection failure propagation, and DeployGuard AI Guide assistant endpoints (`/api/assistant/status`, `/api/assistant/chat`).
+- **Frontend (`client/` — `npm test`):** **7 test files passed, 11 tests passed, 0 failed** (mocked service layer). Covers login validation/error display, registration form, dashboard stats/empty/error states, project modal creation, risk analyzer scoring display, deployment history table/error states, Admin role update confirmation dialog, and the `AssistantWidget` Gemini AI Guide drawer.
 - **Production Build (`client/` — `npm run build`):** **Built 2,112 modules cleanly in 12.44s** (exit `0`).
 - **Live Browser & Responsive QA:** Verified all 14 views across desktop (`1440×950`) and mobile (`390×844`) viewports against live Express + MongoDB.
 - **Cloud Deployment Verification:** **NOT RUN** (not yet deployed to external Vercel/Atlas hosting).
@@ -269,6 +269,7 @@ All automated test suites and the production build were executed after the final
 - **Production Readiness Included:**
   - `client/vercel.json` configured for React Router SPA rewrites on Vercel.
   - `server/src/app.js` supports comma-separated `CLIENT_URL` origins and enforces `JWT_SECRET` in non-test environments.
+  - `server/src/services/assistantService.js` reads `GEMINI_API_KEY` and `GEMINI_MODEL` from environment variables (with a built-in guide fallback when `GEMINI_API_KEY` is unset).
   - Environment templates provided at `.env.example`, `server/.env.example`, and `client/.env.example` (no `.env` files or secrets committed).
 
 ---

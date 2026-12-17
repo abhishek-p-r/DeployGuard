@@ -6,6 +6,7 @@ import env from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 import { apiRateLimiter } from './middleware/rateLimiter.js';
 import authRoutes from './routes/authRoutes.js';
+import assistantRoutes from './routes/assistantRoutes.js';
 import configurationRoutes from './routes/configurationRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import deploymentRoutes from './routes/deploymentRoutes.js';
@@ -71,6 +72,7 @@ app.get('/api/ping', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/assistant', assistantRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/configurations', configurationRoutes);

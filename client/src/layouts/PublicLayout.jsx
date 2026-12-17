@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import AssistantWidget from '../components/assistant/AssistantWidget';
 
 export default function PublicLayout() {
   const { isAuthenticated } = useAuth();
@@ -43,6 +44,7 @@ export default function PublicLayout() {
       <main>
         <Outlet />
       </main>
+      <AssistantWidget />
     </div>
   );
 }

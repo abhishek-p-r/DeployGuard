@@ -159,3 +159,12 @@ Security rule: `requiredEnvVars` accepts **uppercase variable names only** (matc
 | `GET` | `/api/notifications` | Protected | Paginated user notifications (`unreadOnly=true`, `page`, `limit`) plus `unreadCount`. |
 | `PATCH` | `/api/notifications/:id/read` | Protected | Mark a single notification as read. |
 | `PATCH` | `/api/notifications/read-all` | Protected | Mark all unread notifications for the authenticated user as read. |
+
+---
+
+## 12. DeployGuard AI Guide (`/api/assistant`)
+
+| Method | Endpoint | Auth / Role | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/assistant/status` | Public | Returns `{ configured, model, mode }` showing whether `GEMINI_API_KEY` is configured (`gemini`) or using the built-in guide (`guide`). |
+| `POST` | `/api/assistant/chat` | Public (Rate-limited) | Answers questions about how DeployGuard works (`message`, optional `history` array). Uses Google Gemini API (`x-goog-api-key`) when `GEMINI_API_KEY` is configured; otherwise returns a grounded built-in guide answer. |

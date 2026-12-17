@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar from '../components/layout/Sidebar';
 import Header from '../components/layout/Header';
 import { notificationService } from '../services/notificationService';
+import AssistantWidget from '../components/assistant/AssistantWidget';
 
 export default function DashboardLayout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -48,6 +49,7 @@ export default function DashboardLayout() {
           </div>
         </main>
       </div>
+      <AssistantWidget />
     </div>
   );
 }

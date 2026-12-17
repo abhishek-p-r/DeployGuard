@@ -1,6 +1,6 @@
 # DeployGuard — Testing Report
 
-**Execution Date:** December 11, 2026  
+**Execution Date:** December 17, 2026  
 **Test Frameworks:** Vitest v3.2.7, Supertest v7.0.0, React Testing Library v16.2.0, `jsdom` v26.0.0, Vite v6.4.6  
 **Database (Backend Integration Tests):** Local MongoDB (`mongodb://127.0.0.1:27017/deployguard_test`)
 
@@ -10,8 +10,8 @@
 
 | Suite | Command | Test Files | Total Tests | Passed | Failed | Exit Code |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Backend (`server`)** | `npm test` (`vitest run`) | 8 | 22 | 22 | 0 | `0` |
-| **Frontend (`client`)** | `npm test` (`vitest run`) | 6 | 10 | 10 | 0 | `0` |
+| **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 26 | 26 | 0 | `0` |
+| **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 11 | 11 | 0 | `0` |
 | **Frontend Production Build** | `npm run build` (`vite build`) | — | 2,112 modules | Built | 0 | `0` |
 
 > **Note:** Cloud-hosted production URL verification and live multi-device responsive manual QA against a deployed Vercel/Atlas environment are marked `NOT RUN` below because live cloud deployment has not been executed yet.
@@ -46,6 +46,10 @@
 | **BE-HLTH-02** | Render Root Endpoint (`GET /`) | `GET /` on Express app | Returns HTTP `200` with `{ success: true, message, environment }` | Returned `200` with expected JSON payload | **PASS** |
 | **BE-HLTH-03** | Render Health Check (`GET /health`) | `GET /health` on Express app | Returns HTTP `200` with `{ success: true, message: "DeployGuard server is healthy" }` | Returned `200` with expected JSON payload | **PASS** |
 | **BE-404-01** | Unknown Route Handling | `GET /this-route-does-not-exist` | Preserves `404` JSON error handler | Returned `404` (`success: false`, `Route not found`) | **PASS** |
+| **BE-AI-01** | Assistant Status (Unconfigured) | `GET /api/assistant/status` without `GEMINI_API_KEY` | Returns `200` with `{ configured: false, mode: 'guide' }` | Returned `200` with `configured: false`, `mode: 'guide'` | **PASS** |
+| **BE-AI-02** | Assistant Validation | `POST /api/assistant/chat` with whitespace-only `message` | Rejects empty prompt with HTTP `400` | Returned `400` (`success: false`) | **PASS** |
+| **BE-AI-03** | Assistant Built-in Guide Fallback | `POST /api/assistant/chat` without `GEMINI_API_KEY` | Returns `200` with grounded `guide` explanation | Returned `200` with `mode: 'guide'` and 8-rule explanation | **PASS** |
+| **BE-AI-04** | Assistant Live Gemini Integration | `POST /api/assistant/chat` with `GEMINI_API_KEY` and mocked `fetch` | Calls Gemini REST endpoint with `x-goog-api-key` header and returns `mode: 'gemini'` | Verified `x-goog-api-key` header, `200` response, and `mode: 'gemini'` | **PASS** |
 
 ---
 
@@ -63,6 +67,7 @@
 | **FE-DEP-01** | Deployment History Table | Render `DeploymentHistoryPage` with paginated records | Displays deployment codes and `Successful`/`Failed` badges in table | Both codes and statuses rendered inside table | **PASS** |
 | **FE-DEP-02** | Deployment History Error State | Render `DeploymentHistoryPage` when API rejects | Displays `ErrorState` alert | Rendered `role="alert"` with `Network error` | **PASS** |
 | **FE-ADMIN-01** | Admin Management UI | Render `AdminPage`, click `Make Admin`, confirm in dialog | Calls `authService.updateUserByAdmin('dev-2', { role: 'Admin' })` | Confirmed dialog opened and API invoked with expected arguments | **PASS** |
+| **FE-AI-01** | AI Guide Assistant Widget | Render `AssistantWidget`, open drawer, submit risk score question | Displays Gemini status badge, calls `assistantService.chat`, renders reply | Status badge and mocked Gemini reply rendered cleanly | **PASS** |
 | **FE-BUILD-01** | Production Bundle Build | Run `npm run build` (`vite build`) in `client/` | Compiles all React, Tailwind, and Recharts modules without errors | Built `dist/index.html` and hashed assets in `15.62s` (`exit 0`) | **PASS** |
 
 ---
