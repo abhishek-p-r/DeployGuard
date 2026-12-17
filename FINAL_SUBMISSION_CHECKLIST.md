@@ -39,8 +39,8 @@ Use this checklist to verify completeness before submitting the GitHub repositor
 - [x] Atomic simulated rollbacks restricted strictly to previously `Successful` deployments in the same project/environment
 
 ## 4. Testing & Build Verification
-- [x] Backend Vitest + Supertest suite executed: **9 files, 26 tests passed (exit 0)**
-- [x] Frontend Vitest + React Testing Library suite executed: **7 files, 11 tests passed**
+- [x] Backend Vitest + Supertest suite executed: **9 files, 28 tests passed (exit 0)**
+- [x] Frontend Vitest + React Testing Library suite executed: **7 files, 12 tests passed**
 - [x] Frontend production build executed (`npm run build`): **Succeeded (exit 0)**
 - [x] Live end-to-end QA across desktop (`1440×950`) and mobile (`390×844`) viewports in running browser (verified via `docs/screenshots/`)
 
@@ -48,8 +48,8 @@ Use this checklist to verify completeness before submitting the GitHub repositor
 - [x] `README.md` complete with setup, architecture, schema overview, demo credentials, limitations, and links
 - [x] `DeployGuard_Project_Report.md` and `DeployGuard_Project_Report.pdf` generated and verified
 - [x] `TESTING_REPORT.md` created with executed test case table
-- [x] `CODE0_USAGE.md` created accurately stating Code0 was not used (required activities pending) and documenting Antigravity AI assistance separately
-- [ ] **Code0 (`frigga.code0`) VS Code extension** installed and 3–5 real development activities completed and documented in `README.md` and `CODE0_USAGE.md`
+- [x] `CODE0_USAGE.md` updated with 3 genuine Code0 (`frigga.code0`) activities, independent verification findings, and Antigravity AI assistance logged separately
+- [x] **Code0 (`frigga.code0`) VS Code extension** installed (`v2.3.4`), used on real test/UX tasks, and documented in `README.md` and `CODE0_USAGE.md`
 - [x] `FINAL_SUBMISSION_CHECKLIST.md` created
 - [x] `docs/API_DOCUMENTATION.md` created
 - [x] `.gitignore` excludes `node_modules/`, `.env`, `server/.env`, `client/.env`, and `dist/`

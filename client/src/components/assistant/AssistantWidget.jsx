@@ -23,6 +23,7 @@ export default function AssistantWidget() {
   const [status, setStatus] = useState({ configured: false, mode: 'guide', model: 'gemini-2.5-flash' });
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const endRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -42,6 +43,20 @@ export default function AssistantWidget() {
     return () => {
       active = false;
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) {
+      return undefined;
+    }
+    inputRef.current?.focus();
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open]);
 
   useEffect(() => {
@@ -200,6 +215,7 @@ export default function AssistantWidget() {
           <form onSubmit={handleSubmit} className="border-t border-slate-800 bg-navy-850 p-2.5">
             <div className="flex items-center gap-2">
               <input
+                ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}

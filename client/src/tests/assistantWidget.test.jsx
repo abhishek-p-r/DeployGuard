@@ -56,4 +56,28 @@ describe('AssistantWidget (DeployGuard AI Guide)', () => {
       ).toBeInTheDocument();
     });
   });
+
+  it('displays a role="alert" banner when assistantService.chat rejects', async () => {
+    assistantService.chat.mockRejectedValueOnce({
+      response: { data: { message: 'Unable to reach Gemini API.' } },
+    });
+
+    const user = userEvent.setup();
+    render(<AssistantWidget />);
+
+    await user.click(screen.getByRole('button', { name: /toggle deployguard ai guide/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Gemini Live/i)).toBeInTheDocument();
+    });
+
+    await user.type(
+      screen.getByLabelText(/ask deployguard ai guide/i),
+      'How does DeployGuard work?'
+    );
+    await user.click(screen.getByRole('button', { name: /send message/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/Unable to reach Gemini API/i);
+    });
+  });
 });

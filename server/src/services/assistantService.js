@@ -20,8 +20,8 @@ Always explain DeployGuard accurately based on these real platform features:
 Keep answers clear, structured, practical, and under 200 words unless the user asks for deep detail. Never invent features that DeployGuard does not have.`;
 
 function getGeminiConfig() {
-  const apiKey = (process.env.GEMINI_API_KEY ?? env.geminiApiKey ?? '').trim();
-  const model = (process.env.GEMINI_MODEL ?? env.geminiModel ?? 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const model = (process.env.GEMINI_MODEL || env.geminiModel || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
   return { apiKey, model };
 }
 

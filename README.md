@@ -333,20 +333,20 @@ Additional captured views in [`docs/screenshots/`](docs/screenshots/):
 
 ## 16. Code0 VS Code Extension Usage Experience
 
-> **Current Status:** **Pending** — The [`frigga.code0`](https://marketplace.visualstudio.com/items?itemName=frigga.code0) VS Code extension has **not** yet been run on this repository. See [`CODE0_USAGE.md`](CODE0_USAGE.md) for the transparent AI-assistance log. Complete 3–5 genuine development activities using Code0 in VS Code and fill in the entries below before final submission:
+> **Extension Used:** [`frigga.code0`](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (`v2.3.4` in VS Code). Full log in [`CODE0_USAGE.md`](CODE0_USAGE.md).
 
-1. **Activity 1 — *(Pending in VS Code with Code0)*:**
-   - **How Code0 helped:** *(To be filled after running Code0)*
-   - **Independently verified:** *(To be filled)*
-   - **Final outcome:** *(To be filled)*
-2. **Activity 2 — *(Pending in VS Code with Code0)*:**
-   - **How Code0 helped:** *(To be filled after running Code0)*
-   - **Independently verified:** *(To be filled)*
-   - **Final outcome:** *(To be filled)*
-3. **Activity 3 — *(Pending in VS Code with Code0)*:**
-   - **How Code0 helped:** *(To be filled after running Code0)*
-   - **Independently verified:** *(To be filled)*
-   - **Final outcome:** *(To be filled)*
+1. **Activity 1 — Backend Gemini Network-Failure `502` Test (`server/src/tests/assistant.test.js`):**
+   - **How Code0 helped:** Refactored `assistant.test.js` and added a mocked `fetch` rejection (`Network timeout`) test for `POST /api/assistant/chat`.
+   - **Independently verified:** Executed `npm test` in `server/`, which exposed an `env.geminiApiKey` fallback issue when tests cleared `process.env.GEMINI_API_KEY`; updated `getGeminiConfig()` in `server/src/services/assistantService.js`.
+   - **Final outcome:** All 6 tests in `assistant.test.js` pass with deterministic `guide`, `gemini`, and `502` coverage.
+2. **Activity 2 — Backend Upstream `!ok` Response `502` Test (`server/src/tests/assistant.test.js`):**
+   - **How Code0 helped:** Generated a mocked `status: 500` upstream Gemini response test verifying `502` error formatting.
+   - **Independently verified:** Ran `npm test` and caught that `not.toContain('GEMINI_API_KEY')` clashed with the safe setup hint naming the env variable; refined it to assert the secret value (`test-gemini-key-only`) is never exposed.
+   - **Final outcome:** Confirmed all 9 backend test files (28 tests) pass cleanly (`exit 0`).
+3. **Activity 3 — Frontend AI Guide Rejection Alert Test (`client/src/tests/assistantWidget.test.jsx`):**
+   - **How Code0 helped:** Added a React Testing Library test case for `role="alert"` error rendering when `assistantService.chat` fails.
+   - **Independently verified:** Running `npm test` caught `require()` / `userEvent.setup()` issues in the Vitest ESM environment; corrected the mock to `mockRejectedValueOnce` with `waitFor`, and added `Escape`-key close and auto-focus to `AssistantWidget.jsx`.
+   - **Final outcome:** All 7 frontend test files (12 tests) and `npm run build` (`2,114` modules) pass.
 
 ---
 

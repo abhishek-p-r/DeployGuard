@@ -236,9 +236,9 @@ All screenshots below were captured directly from the running local application 
 
 All automated test suites and the production build were executed after the final code edit (full case-by-case table in [`TESTING_REPORT.md`](TESTING_REPORT.md)):
 
-- **Backend (`server/` — `npm test`):** **9 test files passed, 26 tests passed, 0 failed** (exit `0`). Covers registration, bcrypt hashing, role escalation rejection, duplicate email `409`, JWT guard, Admin RBAC & user updates (`403`/`400`/`200`), dashboard aggregations, project CRUD & ownership isolation, secret-hygiene rejection (`400`), deterministic risk scoring, 6-stage pipeline success/failure/cancellation, auto-incident resolution, rollback validation & history preservation, simulated health metrics, notifications, DB connection failure propagation, and DeployGuard AI Guide assistant endpoints (`/api/assistant/status`, `/api/assistant/chat`).
-- **Frontend (`client/` — `npm test`):** **7 test files passed, 11 tests passed, 0 failed** (mocked service layer). Covers login validation/error display, registration form, dashboard stats/empty/error states, project modal creation, risk analyzer scoring display, deployment history table/error states, Admin role update confirmation dialog, and the `AssistantWidget` Gemini AI Guide drawer.
-- **Production Build (`client/` — `npm run build`):** **Built 2,112 modules cleanly in 12.44s** (exit `0`).
+- **Backend (`server/` — `npm test`):** **9 test files passed, 28 tests passed, 0 failed** (exit `0`). Covers registration, bcrypt hashing, role escalation rejection, duplicate email `409`, JWT guard, Admin RBAC & user updates (`403`/`400`/`200`), dashboard aggregations, project CRUD & ownership isolation, secret-hygiene rejection (`400`), deterministic risk scoring, 6-stage pipeline success/failure/cancellation, auto-incident resolution, rollback validation & history preservation, simulated health metrics, notifications, DB connection failure propagation, and DeployGuard AI Guide assistant endpoints (`/api/assistant/status`, `/api/assistant/chat` including `502` error handling).
+- **Frontend (`client/` — `npm test`):** **7 test files passed, 12 tests passed, 0 failed** (mocked service layer). Covers login validation/error display, registration form, dashboard stats/empty/error states, project modal creation, risk analyzer scoring display, deployment history table/error states, Admin role update confirmation dialog, and the `AssistantWidget` Gemini AI Guide drawer (happy path & error alert state).
+- **Production Build (`client/` — `npm run build`):** **Built 2,114 modules cleanly in 27.35s** (exit `0`).
 - **Live Browser & Responsive QA:** Verified all 14 views across desktop (`1440×950`) and mobile (`390×844`) viewports against live Express + MongoDB.
 - **Cloud Deployment Verification:** **NOT RUN** (not yet deployed to external Vercel/Atlas hosting).
 
@@ -259,7 +259,7 @@ All automated test suites and the production build were executed after the final
 - **Simulation Only:** No live Docker builds, cloud deployments, or OS-level telemetry agents are executed.
 - **Standalone MongoDB Transaction Fallback:** On non-replica-set local `mongod` instances, `rollbackService.js` falls back from `session.withTransaction` to sequential atomic writes.
 - **Stateless JWT Logout:** `/api/auth/logout` relies on client token removal without a server-side Redis token blocklist.
-- **External Cloud Hosting & Code0 Pending:** External Vercel/Render/Atlas deployment and VS Code Code0 activities have not been executed in this environment.
+- **External Cloud Hosting Pending:** External Vercel/Render/Atlas deployment has not been executed in this environment.
 
 ---
 
@@ -277,8 +277,8 @@ All automated test suites and the production build were executed after the final
 ## 15. Code0 & AI Assistance Status
 
 As documented in [`CODE0_USAGE.md`](CODE0_USAGE.md):
-- **Code0 VS Code Extension:** **Not used.** All Code0-specific required activities remain **pending** and are not fabricated.
-- **Antigravity AI Assistance (Documented Separately):** Used for codebase inspection, Admin Management module implementation, validator/pagination completion, expanded tests, screenshot verification, and report generation.
+- **Code0 VS Code Extension (`frigga.code0` v2.3.4):** **Used** in VS Code for 3 documented test & verification activities (`assistant.test.js` `502` network/upstream error handling and `assistantWidget.test.jsx` rejection banner test), with independent `vitest` verification and fixes applied.
+- **Antigravity AI Assistance (Documented Separately):** Used for codebase inspection, Admin Management module implementation, Gemini-ready AI Guide bot, favicon/logo setup, validator/pagination completion, and report updates.
 
 ---
 

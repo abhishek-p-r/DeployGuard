@@ -10,9 +10,9 @@
 
 | Suite | Command | Test Files | Total Tests | Passed | Failed | Exit Code |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 26 | 26 | 0 | `0` |
-| **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 11 | 11 | 0 | `0` |
-| **Frontend Production Build** | `npm run build` (`vite build`) | — | 2,112 modules | Built | 0 | `0` |
+| **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 28 | 28 | 0 | `0` |
+| **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 12 | 12 | 0 | `0` |
+| **Frontend Production Build** | `npm run build` (`vite build`) | — | 2,114 modules | Built | 0 | `0` |
 
 > **Note:** Cloud-hosted production URL verification and live multi-device responsive manual QA against a deployed Vercel/Atlas environment are marked `NOT RUN` below because live cloud deployment has not been executed yet.
 
@@ -50,6 +50,8 @@
 | **BE-AI-02** | Assistant Validation | `POST /api/assistant/chat` with whitespace-only `message` | Rejects empty prompt with HTTP `400` | Returned `400` (`success: false`) | **PASS** |
 | **BE-AI-03** | Assistant Built-in Guide Fallback | `POST /api/assistant/chat` without `GEMINI_API_KEY` | Returns `200` with grounded `guide` explanation | Returned `200` with `mode: 'guide'` and 8-rule explanation | **PASS** |
 | **BE-AI-04** | Assistant Live Gemini Integration | `POST /api/assistant/chat` with `GEMINI_API_KEY` and mocked `fetch` | Calls Gemini REST endpoint with `x-goog-api-key` header and returns `mode: 'gemini'` | Verified `x-goog-api-key` header, `200` response, and `mode: 'gemini'` | **PASS** |
+| **BE-AI-05** | Assistant Network Failure Handling | `POST /api/assistant/chat` when mocked `fetch` rejects (`Network timeout`) | Returns HTTP `502` with clear message and zero secret exposure | Returned `502` (`Unable to reach Gemini API`) without secret leakage | **PASS** |
+| **BE-AI-06** | Assistant Upstream `!ok` Handling | `POST /api/assistant/chat` when mocked Gemini API returns `500` (`!ok`) | Returns HTTP `502` with sanitized upstream error and zero secret exposure | Returned `502` (`Gemini API error`) without leaking API key | **PASS** |
 
 ---
 
@@ -68,7 +70,8 @@
 | **FE-DEP-02** | Deployment History Error State | Render `DeploymentHistoryPage` when API rejects | Displays `ErrorState` alert | Rendered `role="alert"` with `Network error` | **PASS** |
 | **FE-ADMIN-01** | Admin Management UI | Render `AdminPage`, click `Make Admin`, confirm in dialog | Calls `authService.updateUserByAdmin('dev-2', { role: 'Admin' })` | Confirmed dialog opened and API invoked with expected arguments | **PASS** |
 | **FE-AI-01** | AI Guide Assistant Widget | Render `AssistantWidget`, open drawer, submit risk score question | Displays Gemini status badge, calls `assistantService.chat`, renders reply | Status badge and mocked Gemini reply rendered cleanly | **PASS** |
-| **FE-BUILD-01** | Production Bundle Build | Run `npm run build` (`vite build`) in `client/` | Compiles all React, Tailwind, and Recharts modules without errors | Built `dist/index.html` and hashed assets in `15.62s` (`exit 0`) | **PASS** |
+| **FE-AI-02** | AI Guide Error Banner | Render `AssistantWidget`, reject `assistantService.chat`, submit question | Displays `role="alert"` error message from API | Rendered `role="alert"` with `Unable to reach Gemini API` | **PASS** |
+| **FE-BUILD-01** | Production Bundle Build | Run `npm run build` (`vite build`) in `client/` | Compiles all React, Tailwind, and Recharts modules without errors | Built `dist/index.html` and hashed assets in `27.35s` (`exit 0`) | **PASS** |
 
 ---
 

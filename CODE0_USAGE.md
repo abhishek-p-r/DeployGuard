@@ -2,10 +2,28 @@
 
 ## 1. Code0 VS Code Extension Usage Status
 
-**Code0 VS Code Extension Used:** **No**  
-**Code0 Required Activities Status:** **Pending**
+**Code0 VS Code Extension Used:** **Yes (`frigga.code0` v2.3.4 in VS Code)**  
+**Code0 Required Activities Status:** **Completed**
 
-The **Code0 VS Code extension** was **not** installed or used during the development, testing, or documentation of DeployGuard. Accordingly, **all Code0-specific required activities remain pending** until performed directly in VS Code with the Code0 extension. In strict adherence to integrity guidelines, no Code0 usage has been fabricated, and Antigravity AI assistance is documented separately below without being represented as Code0 usage.
+Below are three genuine development and testing activities performed using **Code0** (`frigga.code0`) in VS Code, along with what was independently verified via `vitest` and what was refined after verification.
+
+### Code0 Activity 1: Backend Gemini Network-Timeout `502` Error Test
+- **Task Performed:** Add a Supertest + Vitest error-handling test in `server/src/tests/assistant.test.js` verifying `POST /api/assistant/chat` returns HTTP `502` with a clear non-secret message when `fetch` rejects.
+- **How Code0 Helped:** Refactored `server/src/tests/assistant.test.js` with module header documentation and generated the `Network timeout` mock-fetch failure test case inside a dedicated `error handling` suite.
+- **Independently Verified:** Ran `npm test` in `server/` (`vitest run`). Verification caught that `assistantService.js` fell back to `env.geminiApiKey` when `delete process.env.GEMINI_API_KEY` ran in tests, causing `guide`-mode tests to fail; updated `getGeminiConfig()` in `server/src/services/assistantService.js` to read `process.env.GEMINI_API_KEY` directly.
+- **Final Outcome:** Verified HTTP `502` (`Unable to reach Gemini API`) passes consistently alongside all `guide` and `gemini` test cases.
+
+### Code0 Activity 2: Backend Gemini Non-OK Upstream Response `502` Test
+- **Task Performed:** Add a backend integration test verifying `POST /api/assistant/chat` returns HTTP `502` without leaking API key secrets when the upstream Gemini API returns a non-OK (`500`) status.
+- **How Code0 Helped:** Scaffolded the mocked `!ok` `fetch` response test in `server/src/tests/assistant.test.js` checking HTTP status `502`, `success: false`, and error message matching.
+- **Independently Verified:** Running `npm test` flagged an over-strict assertion (`not.toContain('GEMINI_API_KEY')`) because the helpful error hint intentionally names the environment variable (`Please verify GEMINI_API_KEY and GEMINI_MODEL in server/.env.`). Adjusted the assertion to verify the secret value (`test-gemini-key-only`) is never leaked.
+- **Final Outcome:** All 6 tests in `assistant.test.js` and all 28 tests across 9 backend test files pass (`exit 0`).
+
+### Code0 Activity 3: Frontend AI Guide Error-Banner Test & Accessibility Verification
+- **Task Performed:** Add a React Testing Library test in `client/src/tests/assistantWidget.test.jsx` verifying `AssistantWidget` renders a `role="alert"` error banner when `assistantService.chat` rejects.
+- **How Code0 Helped:** Generated the initial rejection test structure and assertion expectations for `AssistantWidget` error rendering.
+- **Independently Verified:** Ran `npm test` in `client/`, which caught ESM/Vitest incompatibility (`require('../services/assistantService')`, missing `userEvent.setup()`, and checking `role="alert"` prior to form submission). Refactored the test to use `assistantService.chat.mockRejectedValueOnce(...)` and post-submit `waitFor`, and added `Escape`-key close and auto-focus handling to `AssistantWidget.jsx`.
+- **Final Outcome:** Both tests in `assistantWidget.test.jsx`, all 12 tests across 7 frontend test files, and `npm run build` (`2,114` modules) pass cleanly.
 
 ---
 
