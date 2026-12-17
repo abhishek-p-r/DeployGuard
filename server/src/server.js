@@ -1,11 +1,17 @@
 import app from './app.js';
 import { connectDB } from './config/db.js';
 import env from './config/env.js';
+import { seedDemoData } from './services/seedService.js';
 
 async function startServer() {
   try {
     await connectDB();
     console.log('Connected to MongoDB successfully');
+
+    const seeded = await seedDemoData({ reset: false });
+    if (seeded) {
+      console.log('Initialized empty database with DeployGuard demo accounts and data.');
+    }
 
     app.listen(env.port, '0.0.0.0', () => {
       console.log(

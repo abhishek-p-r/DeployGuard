@@ -111,7 +111,33 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-400">
+        <div className="mt-5 rounded-lg border border-slate-800 bg-navy-950/70 p-3 text-xs text-slate-400">
+          <p className="font-semibold text-slate-300">Demo Accounts (Seeded)</p>
+          <div className="mt-1.5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setForm({ email: 'alex@deployguard.dev', password: 'Dev@123456' });
+                setError('');
+              }}
+              className="rounded border border-slate-700 bg-navy-850 px-2 py-1 text-[11px] text-blue-300 hover:border-blue-500/50"
+            >
+              Use Developer Demo
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setForm({ email: 'admin@deployguard.dev', password: 'Admin@1234' });
+                setError('');
+              }}
+              className="rounded border border-slate-700 bg-navy-850 px-2 py-1 text-[11px] text-violet-300 hover:border-violet-500/50"
+            >
+              Use Admin Demo
+            </button>
+          </div>
+        </div>
+
+        <p className="mt-5 text-center text-sm text-slate-400">
           Don&apos;t have an account?{' '}
           <Link to="/register" className="font-semibold text-blue-400 hover:text-blue-300">
             Create one
