@@ -237,8 +237,8 @@ All screenshots below were captured directly from the running local application 
 All automated test suites and the production build were executed after the final code edit (full case-by-case table in [`TESTING_REPORT.md`](TESTING_REPORT.md)):
 
 - **Backend (`server/` — `npm test`):** **9 test files passed, 30 tests passed, 0 failed** (exit `0`). Covers registration, bcrypt hashing, role escalation rejection, duplicate email `409`, JWT guard, Admin RBAC & user updates (`403`/`400`/`200`), dashboard aggregations, project CRUD & ownership isolation, secret-hygiene rejection (`400`), deterministic risk scoring, 6-stage pipeline success/failure/cancellation, auto-incident resolution, rollback validation & history preservation, simulated health metrics, notifications, DB connection failure propagation, Render CORS preflight & `trust proxy`, and DeployGuard AI Guide assistant endpoints (`/api/assistant/status`, `/api/assistant/chat` including `502` error handling).
-- **Frontend (`client/` — `npm test`):** **7 test files passed, 13 tests passed, 0 failed** (mocked service layer). Covers login validation/error display, registration form, dashboard stats/empty/error states, project modal creation, risk analyzer scoring display, deployment history table/error states, Admin role update confirmation dialog, `VITE_API_URL` normalization, and the `AssistantWidget` Gemini AI Guide drawer (happy path & error alert state).
-- **Production Build (`client/` — `npm run build`):** **Built 2,114 modules cleanly in 27.35s** (exit `0`).
+- **Frontend (`client/` — `npm test`):** **7 test files passed, 14 tests passed, 0 failed** (mocked service layer). Covers login validation/error display, registration form, dashboard stats/empty/error states, project modal creation, risk analyzer scoring display, deployment history table/error states, Admin role update confirmation dialog, `VITE_API_URL` normalization, and the `AssistantWidget` Gemini AI Guide drawer (happy path, error alert state, expand toggle, structured lists, and `Escape` close).
+- **Production Build (`client/` — `npm run build`):** **Built 2,114 modules cleanly in 19.00s** (exit `0`).
 - **Live Browser & Responsive QA:** Verified all 14 views across desktop (`1440×950`) and mobile (`390×844`) viewports against live Express + MongoDB.
 - **Cloud Deployment Verification:** **NOT RUN** (not yet deployed to external Vercel/Atlas hosting).
 
@@ -267,8 +267,9 @@ All automated test suites and the production build were executed after the final
 
 - **Current Status:** Verified locally (`http://localhost:5000` and `http://localhost:5173`) with seeded MongoDB; **not yet deployed to live cloud URLs**.
 - **Production Readiness Included:**
-  - `client/vercel.json` configured for React Router SPA rewrites on Vercel.
-  - `server/src/app.js` supports comma-separated `CLIENT_URL` origins and enforces `JWT_SECRET` in non-test environments.
+  - `client/vercel.json` and `client/public/_redirects` configured for React Router SPA rewrites on Vercel and Render Static Sites.
+  - `server/src/app.js` enables `trust proxy`, handles Render CORS preflight cleanly, supports comma-separated `CLIENT_URL` origins, and enforces `JWT_SECRET` in non-test environments.
+  - `server/src/services/seedService.js` automatically seeds demo users and data on startup when the database is empty (`User.countDocuments() === 0`).
   - `server/src/services/assistantService.js` reads `GEMINI_API_KEY` and `GEMINI_MODEL` from environment variables (with a built-in guide fallback when `GEMINI_API_KEY` is unset).
   - Environment templates provided at `.env.example`, `server/.env.example`, and `client/.env.example` (no `.env` files or secrets committed).
 

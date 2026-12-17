@@ -26,8 +26,8 @@ Use this checklist to verify completeness before submitting the GitHub repositor
 - [x] 13. User Profile (`ProfilePage.jsx`) with profile & password update forms
 - [x] 14. Settings (`SettingsPage.jsx`) with risk threshold & notification preferences
 - [x] **15. Admin Management (`AdminPage.jsx` + `AdminRoute.jsx`)** with user search, role filter, role switching & activation controls
-- [x] **16. DeployGuard AI Guide Bot (`AssistantWidget.jsx` + `/api/assistant`)** powered by `GEMINI_API_KEY` with automatic Built-in Guide fallback
-- [x] **Brand Assets (`client/public/` + `client/index.html`):** DeployGuard logo, `favicon.png`, and `apple-touch-icon.png` wired into Vite public assets
+- [x] **16. DeployGuard AI Guide Bot (`AssistantWidget.jsx` + `/api/assistant`)** powered by `GEMINI_API_KEY` with Built-in Guide fallback, structured markdown rendering, expand/compact view, copy-reply action, and keyboard shortcuts
+- [x] **Brand Assets (`client/public/` + `client/index.html` + `_redirects`):** DeployGuard logo, `favicon.png`, `apple-touch-icon.png`, and Render SPA `_redirects` wired into Vite public assets
 
 ## 3. Backend Functionality, Validation & Security
 - [x] JWT authentication (`jsonwebtoken`) and `bcryptjs` password hashing (`select: false` on password field)
@@ -40,7 +40,7 @@ Use this checklist to verify completeness before submitting the GitHub repositor
 
 ## 4. Testing & Build Verification
 - [x] Backend Vitest + Supertest suite executed: **9 files, 30 tests passed (exit 0)**
-- [x] Frontend Vitest + React Testing Library suite executed: **7 files, 13 tests passed**
+- [x] Frontend Vitest + React Testing Library suite executed: **7 files, 14 tests passed**
 - [x] Frontend production build executed (`npm run build`): **Succeeded (exit 0)**
 - [x] Live end-to-end QA across desktop (`1440×950`) and mobile (`390×844`) viewports in running browser (verified via `docs/screenshots/`)
 

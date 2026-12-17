@@ -90,4 +90,31 @@ describe('AssistantWidget (DeployGuard AI Guide)', () => {
       'https://deployguard-fvug.onrender.com/api'
     );
   });
+
+  it('renders structured lists and allows expanding and closing with Escape', async () => {
+    assistantService.chat.mockResolvedValueOnce({
+      success: true,
+      data: {
+        configured: false,
+        mode: 'guide',
+        model: 'gemini-2.5-flash',
+        reply: '**Steps:**\n1. Create project\n2. Analyze risk\n- Keep secrets safe',
+      },
+    });
+
+    const user = userEvent.setup();
+    render(<AssistantWidget />);
+
+    await user.click(screen.getByRole('button', { name: /toggle deployguard ai guide/i }));
+    await user.click(screen.getByRole('button', { name: /expand assistant window/i }));
+    await user.click(screen.getByRole('button', { name: /how deployguard works/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Create project')).toBeInTheDocument();
+      expect(screen.getByText('Keep secrets safe')).toBeInTheDocument();
+    });
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: /deployguard ai guide/i })).not.toBeInTheDocument();
+  });
 });

@@ -38,7 +38,7 @@ DeployGuard addresses these gaps by providing:
 - **System Health Monitoring (Simulated):** Simulated CPU, memory, uptime, response latency, and per-service health charts stored in MongoDB with interactive normal/load-spike simulation triggers.
 - **Incident Management:** Automatic incident creation on simulated deployment failure plus manual reporting, status transitions (`Open` -> `Investigating` -> `Resolved` -> `Closed`), and resolution notes.
 - **In-App Notifications:** Persistent read/unread alerts for deployments, critical risks, rollbacks, and incidents.
-- **DeployGuard AI Guide Bot (Gemini-Ready):** Interactive floating assistant (`AssistantWidget`) available across public and dashboard pages explaining how DeployGuard works — connects to Google Gemini (`GEMINI_API_KEY` in `server/.env`) with an automatic grounded Built-in Guide fallback when no key is set.
+- **DeployGuard AI Guide Bot (Gemini-Ready):** Interactive floating assistant (`AssistantWidget`) available across public and dashboard pages with structured markdown rendering, expand/compact mode, copy-reply button, typing animation, and keyboard shortcuts (`Enter` / `Esc`) — connects to Google Gemini (`GEMINI_API_KEY` in server environment) with a grounded Built-in Guide fallback when no key is set.
 
 ---
 
@@ -80,6 +80,7 @@ DeployGuard/
 ├── client/
 │   ├── src/
 │   │   ├── components/
+│   │   │   ├── assistant/       # AssistantWidget.jsx (Gemini-ready AI Guide drawer)
 │   │   │   ├── layout/          # Header.jsx, Sidebar.jsx
 │   │   │   ├── routing/         # ProtectedRoute.jsx, AdminRoute.jsx
 │   │   │   └── ui/              # ConfirmDialog, DataTable, EmptyState, ErrorState, LoadingState, StatusBadge, SummaryCard
@@ -218,6 +219,7 @@ VITE_API_URL=http://localhost:5000/api
 ## 10. Database Seeding & Running the Application
 
 ### Seed demonstration data (local development)
+Empty databases are also automatically seeded with demo accounts on server startup (`seedService.js`), or you can reset/re-seed manually anytime:
 ```powershell
 cd d:\AntiGravity\DeployGuard\server
 npm run seed

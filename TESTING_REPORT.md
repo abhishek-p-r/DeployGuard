@@ -11,7 +11,7 @@
 | Suite | Command | Test Files | Total Tests | Passed | Failed | Exit Code |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 30 | 30 | 0 | `0` |
-| **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 13 | 13 | 0 | `0` |
+| **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 14 | 14 | 0 | `0` |
 | **Frontend Production Build** | `npm run build` (`vite build`) | — | 2,114 modules | Built | 0 | `0` |
 
 > **Note:** Cloud-hosted production URL verification and live multi-device responsive manual QA against a deployed Vercel/Atlas environment are marked `NOT RUN` below because live cloud deployment has not been executed yet.
@@ -71,7 +71,8 @@
 | **FE-ADMIN-01** | Admin Management UI | Render `AdminPage`, click `Make Admin`, confirm in dialog | Calls `authService.updateUserByAdmin('dev-2', { role: 'Admin' })` | Confirmed dialog opened and API invoked with expected arguments | **PASS** |
 | **FE-AI-01** | AI Guide Assistant Widget | Render `AssistantWidget`, open drawer, submit risk score question | Displays Gemini status badge, calls `assistantService.chat`, renders reply | Status badge and mocked Gemini reply rendered cleanly | **PASS** |
 | **FE-AI-02** | AI Guide Error Banner | Render `AssistantWidget`, reject `assistantService.chat`, submit question | Displays `role="alert"` error message from API | Rendered `role="alert"` with `Unable to reach Gemini API` | **PASS** |
-| **FE-BUILD-01** | Production Bundle Build | Run `npm run build` (`vite build`) in `client/` | Compiles all React, Tailwind, and Recharts modules without errors | Built `dist/index.html` and hashed assets in `27.35s` (`exit 0`) | **PASS** |
+| **FE-AI-03** | AI Guide UX & Lists | Expand `AssistantWidget`, click quick prompt, press `Escape` | Expands panel, renders numbered/bulleted lists cleanly, and closes on `Escape` | Lists rendered and drawer closed on `Escape` | **PASS** |
+| **FE-BUILD-01** | Production Bundle Build | Run `npm run build` (`vite build`) in `client/` | Compiles all React, Tailwind, and Recharts modules without errors | Built `dist/index.html` and hashed assets in `19.00s` (`exit 0`) | **PASS** |
 
 ---
 
