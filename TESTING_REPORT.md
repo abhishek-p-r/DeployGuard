@@ -10,7 +10,7 @@
 
 | Suite | Command | Test Files | Total Tests | Passed | Failed | Exit Code |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 29 | 29 | 0 | `0` |
+| **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 30 | 30 | 0 | `0` |
 | **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 13 | 13 | 0 | `0` |
 | **Frontend Production Build** | `npm run build` (`vite build`) | — | 2,114 modules | Built | 0 | `0` |
 

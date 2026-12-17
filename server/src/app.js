@@ -18,6 +18,7 @@ import riskRoutes from './routes/riskRoutes.js';
 import rollbackRoutes from './routes/rollbackRoutes.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 const configuredOrigins = env.clientUrl
   .split(',')
@@ -73,6 +74,10 @@ app.get('/health', (_req, res) => {
     success: true,
     message: 'DeployGuard server is healthy',
   });
+});
+
+app.get('/favicon.ico', (_req, res) => {
+  res.status(204).end();
 });
 
 app.get('/api/ping', (_req, res) => {

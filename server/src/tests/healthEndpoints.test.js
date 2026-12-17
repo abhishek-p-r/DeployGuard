@@ -43,4 +43,14 @@ describe('Root & Render Health Endpoints', () => {
       'https://deployguard-frontend.onrender.com'
     );
   });
+
+  it('enables trust proxy so X-Forwarded-For does not trigger rate-limit warnings behind Render', async () => {
+    expect(app.get('trust proxy')).toBe(1);
+
+    const res = await request(app)
+      .get('/api/assistant/status')
+      .set('X-Forwarded-For', '203.0.113.10');
+
+    expect(res.statusCode).toBe(200);
+  });
 });
