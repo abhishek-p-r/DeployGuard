@@ -267,19 +267,24 @@ npm run build
 
 Live screenshots captured from the seeded local application are stored in [`docs/screenshots/`](docs/screenshots/):
 
-- `01-landing.png` — Public Landing Page
-- `02-login.png` — JWT Sign-In Page
-- `03-dashboard.png` & `03b-dashboard-charts.png` — Operations Dashboard KPIs & Recharts Visualizations
-- `04-projects.png` — Project Management
-- `05-configurations.png` — Deployment Configurations & Secret Hygiene
-- `06-risk-analyzer.png` — Deterministic 8-Rule Risk Analyzer
-- `07-simulator.png` — 6-Stage Pipeline Simulator & Live Logs
-- `08-deployment-history.png` — Paginated Deployment History
-- `09-rollbacks.png` — Atomic Rollback Manager
-- `10-health.png` — Simulated System Health Monitoring
-- `11-incidents.png` — Incident Management
-- `12-admin.png` — Admin User Management Console
-- `13-mobile-dashboard.png` — Responsive Mobile Layout (`390×844`)
+| View | Preview |
+| --- | --- |
+| **Landing Page** | ![Landing Page](docs/screenshots/01-landing.png) |
+| **Login Page** | ![Login Page](docs/screenshots/02-login.png) |
+| **Operations Dashboard** | ![Operations Dashboard](docs/screenshots/03-dashboard.png) |
+| **Dashboard Charts** | ![Dashboard Charts](docs/screenshots/03b-dashboard-charts.png) |
+| **Risk Analyzer** | ![Risk Analyzer](docs/screenshots/06-risk-analyzer.png) |
+| **6-Stage Pipeline Simulator** | ![Pipeline Simulator](docs/screenshots/07-simulator.png) |
+| **Atomic Rollback Manager** | ![Rollback Manager](docs/screenshots/09-rollbacks.png) |
+| **Admin Management Console** | ![Admin Console](docs/screenshots/12-admin.png) |
+
+Additional captured views in [`docs/screenshots/`](docs/screenshots/):
+- [`04-projects.png`](docs/screenshots/04-projects.png) — Project Management
+- [`05-configurations.png`](docs/screenshots/05-configurations.png) — Deployment Configurations & Secret Hygiene
+- [`08-deployment-history.png`](docs/screenshots/08-deployment-history.png) — Paginated Deployment History
+- [`10-health.png`](docs/screenshots/10-health.png) — Simulated System Health Monitoring
+- [`11-incidents.png`](docs/screenshots/11-incidents.png) — Incident Management
+- [`13-mobile-dashboard.png`](docs/screenshots/13-mobile-dashboard.png) — Responsive Mobile Layout (`390×844`)
 
 ---
 
@@ -315,7 +320,26 @@ Live screenshots captured from the seeded local application are stored in [`docs
 
 ---
 
-## 16. Future Improvements
+## 16. Code0 VS Code Extension Usage Experience
+
+> **Current Status:** **Pending** — The [`frigga.code0`](https://marketplace.visualstudio.com/items?itemName=frigga.code0) VS Code extension has **not** yet been run on this repository. See [`CODE0_USAGE.md`](CODE0_USAGE.md) for the transparent AI-assistance log. Complete 3–5 genuine development activities using Code0 in VS Code and fill in the entries below before final submission:
+
+1. **Activity 1 — *(Pending in VS Code with Code0)*:**
+   - **How Code0 helped:** *(To be filled after running Code0)*
+   - **Independently verified:** *(To be filled)*
+   - **Final outcome:** *(To be filled)*
+2. **Activity 2 — *(Pending in VS Code with Code0)*:**
+   - **How Code0 helped:** *(To be filled after running Code0)*
+   - **Independently verified:** *(To be filled)*
+   - **Final outcome:** *(To be filled)*
+3. **Activity 3 — *(Pending in VS Code with Code0)*:**
+   - **How Code0 helped:** *(To be filled after running Code0)*
+   - **Independently verified:** *(To be filled)*
+   - **Final outcome:** *(To be filled)*
+
+---
+
+## 17. Future Improvements
 
 - Real-time WebSocket / Server-Sent Events (SSE) streaming for live pipeline stage transitions.
 - GitHub Actions / GitLab CI webhook ingestion for real pipeline telemetry alongside simulations.
@@ -324,7 +348,7 @@ Live screenshots captured from the seeded local application are stored in [`docs
 
 ---
 
-## 17. Related Project Documents
+## 18. Related Project Documents
 
 - **Testing Report:** [`TESTING_REPORT.md`](TESTING_REPORT.md)
 - **Code0 & AI Assistance Log:** [`CODE0_USAGE.md`](CODE0_USAGE.md)

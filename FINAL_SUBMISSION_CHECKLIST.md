@@ -37,7 +37,7 @@ Use this checklist to verify completeness before submitting the GitHub repositor
 - [x] Atomic simulated rollbacks restricted strictly to previously `Successful` deployments in the same project/environment
 
 ## 4. Testing & Build Verification
-- [x] Backend Vitest + Supertest suite executed: **7 files, 19 tests passed (exit 0)**
+- [x] Backend Vitest + Supertest suite executed: **8 files, 22 tests passed (exit 0)**
 - [x] Frontend Vitest + React Testing Library suite executed: **6 files, 10 tests passed (exit 0)**
 - [x] Frontend production build executed (`npm run build`): **Succeeded (exit 0)**
 - [x] Live end-to-end QA across desktop (`1440×950`) and mobile (`390×844`) viewports in running browser (verified via `docs/screenshots/`)
@@ -47,6 +47,7 @@ Use this checklist to verify completeness before submitting the GitHub repositor
 - [x] `DeployGuard_Project_Report.md` and `DeployGuard_Project_Report.pdf` generated and verified
 - [x] `TESTING_REPORT.md` created with executed test case table
 - [x] `CODE0_USAGE.md` created accurately stating Code0 was not used (required activities pending) and documenting Antigravity AI assistance separately
+- [ ] **Code0 (`frigga.code0`) VS Code extension** installed and 3–5 real development activities completed and documented in `README.md` and `CODE0_USAGE.md`
 - [x] `FINAL_SUBMISSION_CHECKLIST.md` created
 - [x] `docs/API_DOCUMENTATION.md` created
 - [x] `.gitignore` excludes `node_modules/`, `.env`, `server/.env`, `client/.env`, and `dist/`
