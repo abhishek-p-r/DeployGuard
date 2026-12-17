@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AssistantWidget from '../components/assistant/AssistantWidget';
+import { normalizeApiBaseUrl } from '../services/api';
 import { assistantService } from '../services/assistantService';
 
 vi.mock('../services/assistantService', () => ({
@@ -79,5 +80,14 @@ describe('AssistantWidget (DeployGuard AI Guide)', () => {
     await waitFor(() => {
       expect(screen.getByRole('alert')).toHaveTextContent(/Unable to reach Gemini API/i);
     });
+  });
+
+  it('normalizes VITE_API_URL to always end with /api', () => {
+    expect(normalizeApiBaseUrl('https://deployguard-fvug.onrender.com')).toBe(
+      'https://deployguard-fvug.onrender.com/api'
+    );
+    expect(normalizeApiBaseUrl('https://deployguard-fvug.onrender.com/api/')).toBe(
+      'https://deployguard-fvug.onrender.com/api'
+    );
   });
 });

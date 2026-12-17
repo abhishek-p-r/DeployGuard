@@ -39,8 +39,8 @@ Use this checklist to verify completeness before submitting the GitHub repositor
 - [x] Atomic simulated rollbacks restricted strictly to previously `Successful` deployments in the same project/environment
 
 ## 4. Testing & Build Verification
-- [x] Backend Vitest + Supertest suite executed: **9 files, 28 tests passed (exit 0)**
-- [x] Frontend Vitest + React Testing Library suite executed: **7 files, 12 tests passed**
+- [x] Backend Vitest + Supertest suite executed: **9 files, 29 tests passed (exit 0)**
+- [x] Frontend Vitest + React Testing Library suite executed: **7 files, 13 tests passed**
 - [x] Frontend production build executed (`npm run build`): **Succeeded (exit 0)**
 - [x] Live end-to-end QA across desktop (`1440×950`) and mobile (`390×844`) viewports in running browser (verified via `docs/screenshots/`)
 

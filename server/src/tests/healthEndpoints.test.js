@@ -31,4 +31,16 @@ describe('Root & Render Health Endpoints', () => {
     expect(res.body.success).toBe(false);
     expect(res.body.message).toMatch(/route not found/i);
   });
+
+  it('allows CORS preflight and requests from Render frontend origin', async () => {
+    const res = await request(app)
+      .options('/api/assistant/chat')
+      .set('Origin', 'https://deployguard-frontend.onrender.com')
+      .set('Access-Control-Request-Method', 'POST');
+
+    expect(res.statusCode).toBe(204);
+    expect(res.headers['access-control-allow-origin']).toBe(
+      'https://deployguard-frontend.onrender.com'
+    );
+  });
 });

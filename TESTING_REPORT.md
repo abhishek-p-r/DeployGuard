@@ -10,8 +10,8 @@
 
 | Suite | Command | Test Files | Total Tests | Passed | Failed | Exit Code |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 28 | 28 | 0 | `0` |
-| **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 12 | 12 | 0 | `0` |
+| **Backend (`server`)** | `npm test` (`vitest run`) | 9 | 29 | 29 | 0 | `0` |
+| **Frontend (`client`)** | `npm test` (`vitest run`) | 7 | 13 | 13 | 0 | `0` |
 | **Frontend Production Build** | `npm run build` (`vite build`) | — | 2,114 modules | Built | 0 | `0` |
 
 > **Note:** Cloud-hosted production URL verification and live multi-device responsive manual QA against a deployed Vercel/Atlas environment are marked `NOT RUN` below because live cloud deployment has not been executed yet.
